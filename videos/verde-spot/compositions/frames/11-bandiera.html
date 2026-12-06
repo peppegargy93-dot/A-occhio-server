@@ -1,0 +1,521 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    .v11-layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    #v11-ground {
+      background: #efe6d2;
+    }
+    #v11-ground svg,
+    #v11-overlay svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #v11-overlay {
+      pointer-events: none;
+    }
+    #v11-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 78% 62% at 50% 48%,
+        rgba(20, 20, 20, 0) 55%,
+        rgba(20, 20, 20, 0.34) 100%
+      );
+    }
+    #v11-flicker {
+      position: absolute;
+      inset: 0;
+      background: #141414;
+      opacity: 0.03;
+    }
+    #v11-flag {
+      position: absolute;
+      left: 150px;
+      top: 470px;
+      width: 780px;
+      height: 780px;
+      transform-origin: 390px 390px;
+    }
+    #v11-green {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 262px;
+      height: 780px;
+      background: #009246;
+      transform-origin: 131px 390px;
+      z-index: 3;
+    }
+    #v11-white-wrap {
+      position: absolute;
+      left: 260px;
+      top: 0;
+      width: 260px;
+      height: 780px;
+      transform-origin: 130px 390px;
+      z-index: 2;
+    }
+    .v11-dust {
+      position: absolute;
+      width: 26.6px;
+      height: 26.6px;
+      background: #faf6ec;
+    }
+    #v11-red-wrap {
+      position: absolute;
+      left: 460px;
+      top: -60px;
+      width: 380px;
+      height: 900px;
+      transform-origin: 190px 450px;
+      z-index: 1;
+    }
+    #v11-red-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 380px;
+      height: 900px;
+      overflow: visible;
+    }
+    #v11-title {
+      position: absolute;
+      left: 80px;
+      width: 920px;
+      top: 200px;
+      text-align: center;
+      font-family: "Anton", sans-serif;
+      font-size: 120px;
+      line-height: 1.08;
+      color: #efe6d2;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      z-index: 5;
+    }
+    .v11-line {
+      display: block;
+      white-space: nowrap;
+    }
+    .v11-word {
+      display: inline-block;
+      margin: 0 14px;
+    }
+    #v11-crowd {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 4;
+    }
+    #v11-crowd svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible;
+    }
+  </style>
+
+  <div id="root" data-composition-id="11-bandiera" data-width="1080" data-height="1920" data-duration="15.484">
+    <!-- Ground: aged paper + fibres/stains (static, fixed seed) -->
+    <div id="v11-ground" class="v11-layer clip" data-start="0" data-duration="15.484" data-track-index="0">
+      <svg viewBox="0 0 1080 1920" preserveAspectRatio="none">
+        <filter id="v11-stain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="3" seed="11" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.851  0 0 0 0 0.804  0 0 0 0 0.698  1.8 0 0 0 -0.85" />
+        </filter>
+        <filter id="v11-fibre" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.32" numOctaves="2" seed="4" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.851  0 0 0 0 0.804  0 0 0 0 0.698  2.6 0 0 0 -1.45" />
+        </filter>
+        <image width="1080" height="1920" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920' viewBox='0 0 1080 1920'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.006' numOctaves='3' seed='11' /%3E %3CfeColorMatrix type='matrix' values='0 0 0 0 0.851 0 0 0 0 0.804 0 0 0 0 0.698 1.8 0 0 0 -0.85' /%3E %3C/filter%3E%3Crect width='1080' height='1920' filter='url(%23f)'/%3E%3C/svg%3E" opacity="0.55"/>
+        <image width="1080" height="1920" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920' viewBox='0 0 1080 1920'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.32' numOctaves='2' seed='4' /%3E %3CfeColorMatrix type='matrix' values='0 0 0 0 0.851 0 0 0 0 0.804 0 0 0 0 0.698 2.6 0 0 0 -1.45' /%3E %3C/filter%3E%3Crect width='1080' height='1920' filter='url(%23f)'/%3E%3C/svg%3E" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- Content -->
+    <div id="v11-stage" class="v11-layer clip" data-start="0" data-duration="15.484" data-track-index="1">
+      <div id="v11-flag">
+        <div id="v11-red-wrap">
+          <svg id="v11-red-svg" viewBox="-60 -60 380 900">
+            <polygon id="v11-red-poly" fill="#CE2B37" points="0,0 260,0 260,780 0,780" />
+          </svg>
+        </div>
+        <div id="v11-white-wrap"></div>
+        <div id="v11-green"></div>
+      </div>
+      <!-- Crowd chilling on the green (built by script below, area y 560–1420) -->
+      <div id="v11-crowd">
+        <svg id="v11-crowd-svg" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+      </div>
+      <div id="v11-title">
+        <span class="v11-line"><span class="v11-word">Il</span><span class="v11-word">verde</span></span>
+        <span class="v11-line"><span class="v11-word">è</span><span class="v11-word">il</span><span class="v11-word">verde.</span></span>
+      </div>
+    </div>
+
+    <!-- Overlay: film grain tiles, flicker, vignette -->
+    <div id="v11-overlay" class="v11-layer clip" data-start="0" data-duration="15.484" data-track-index="2">
+      <div id="v11-grain"></div>
+      <div id="v11-flicker"></div>
+      <div id="v11-vignette"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Voice beats (seconds). Everything below is driven from these.
+      const BEATS = { rosso: 2.736, bianco: 9.884, verde: 10.726 };
+      const DUR = 15.484;
+      const FPS = 30;
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- Film grain: 6 pre-baked tiles, fixed seeds ----------
+      const grainHost = document.getElementById("v11-grain");
+      const GRAIN_SEEDS = [3, 17, 29, 41, 53, 67];
+      let g = "";
+      GRAIN_SEEDS.forEach(function (seed, i) {
+        g +=
+          '<svg id="v11-grain-' + i + '" viewBox="0 0 1080 1920" preserveAspectRatio="none" style="opacity:0">' +
+          '<image width="1080" height="1920" preserveAspectRatio="none" opacity="0.32" href="data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">' +
+          '<filter id="f" x="0" y="0" width="100%" height="100%">' +
+          '<feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="' + seed + '" stitchTiles="stitch"/>' +
+          '<feColorMatrix type="matrix" values="0 0 0 0 0.078  0 0 0 0 0.078  0 0 0 0 0.078  2.4 0 0 0 -1.2"/>' +
+          "</filter>" +
+          '<rect width="1080" height="1920" filter="url(#f)"/></svg>') + '"/></svg>';
+      });
+      grainHost.innerHTML = g;
+      const tiles = GRAIN_SEEDS.map(function (_, i) {
+        return document.getElementById("v11-grain-" + i);
+      });
+      const flicker = document.getElementById("v11-flicker");
+      const STEP = 2 / FPS;
+      const nSteps = Math.ceil(DUR / STEP);
+      for (let i = 0; i < nSteps; i++) {
+        const t = i * STEP;
+        tl.set(tiles[i % 6], { opacity: 1 }, t);
+        if (i > 0) tl.set(tiles[(i - 1) % 6], { opacity: 0 }, t);
+        // deterministic ±3% brightness flicker
+        const f = 0.03 + 0.03 * Math.sin(i * 2.71) * Math.cos(i * 1.37);
+        tl.set(flicker, { opacity: f }, t);
+      }
+
+      // ---------- Scene 1: breathing tricolour ----------
+      const flag = document.getElementById("v11-flag");
+      // one keyframed tween: 0.96 ↔ 1.04 in 1.25 s half-breaths, settling to 1 on "verde"
+      const breath = [];
+      let bt = 0, up = true;
+      while (bt + 1.25 <= BEATS.verde) {
+        breath.push({ scale: up ? 1.04 : 0.96, duration: 1.25, ease: "sine.inOut" });
+        up = !up;
+        bt += 1.25;
+      }
+      breath.push({ scale: 1, duration: BEATS.verde - bt, ease: "sine.inOut" });
+      tl.set(flag, { scale: 0.96 }, 0);
+      tl.to(flag, { keyframes: breath }, 0);
+
+      // ---------- Scene 2: red stiffens into spikes ----------
+      const poly = document.getElementById("v11-red-poly");
+      const W = 260, H = 780, SEG = H / 18;
+      // perimeter: corners + segment midpoints with outward normals
+      const pts = [];
+      function edge(x0, y0, x1, y1, nx, ny) {
+        const len = Math.hypot(x1 - x0, y1 - y0);
+        const n = Math.round(len / SEG);
+        for (let k = 0; k < n; k++) {
+          const a = k / n, b = (k + 0.5) / n;
+          pts.push({ x: x0 + (x1 - x0) * a, y: y0 + (y1 - y0) * a, nx: 0, ny: 0 });
+          const amp = k % 2 === 0 ? 48 : 30;
+          pts.push({ x: x0 + (x1 - x0) * b, y: y0 + (y1 - y0) * b, nx: nx * amp, ny: ny * amp });
+        }
+      }
+      edge(0, 0, W, 0, 0, -1);
+      edge(W, 0, W, H, 1, 0);
+      edge(W, H, 0, H, 0, 1);
+      edge(0, H, 0, 0, -1, 0);
+      const spike = { s: 0 };
+      function drawRed() {
+        const s = spike.s;
+        poly.setAttribute(
+          "points",
+          pts.map(function (p) {
+            return (p.x + p.nx * s).toFixed(1) + "," + (p.y + p.ny * s).toFixed(1);
+          }).join(" ")
+        );
+      }
+      drawRed();
+      // stiffen: quick, rigid
+      tl.fromTo(spike, { s: 0 }, { s: 1, duration: 0.45, ease: "back.out(2.2)", onUpdate: drawRed }, BEATS.rosso + 0.15);
+      // slight tremor (deterministic table), damped after "bianco"
+      const redSvg = document.getElementById("v11-red-svg");
+      let ti = 0;
+      for (let t = BEATS.rosso + 0.15; t < BEATS.verde; t += STEP) {
+        const amp = t < BEATS.bianco ? 3.2 : 1.4;
+        tl.set(redSvg, {
+          x: amp * Math.sin(ti * 12.9898),
+          y: amp * 0.6 * Math.cos(ti * 78.233),
+          rotation: amp * 0.12 * Math.sin(ti * 4.1414),
+        }, t);
+        ti++;
+      }
+      tl.set(redSvg, { x: 0, y: 0, rotation: 0 }, BEATS.verde);
+
+      // ---------- Scene 3: white crumbles into dust and recomposes ----------
+      const whiteWrap = document.getElementById("v11-white-wrap");
+      const COLS = 10, ROWS = 30, CELL = 26;
+      const dust = [];
+      let html = "";
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          html += '<div class="v11-dust" style="left:' + c * CELL + "px;top:" + r * CELL + 'px"></div>';
+        }
+      }
+      whiteWrap.innerHTML = html;
+      whiteWrap.querySelectorAll(".v11-dust").forEach(function (el) { dust.push(el); });
+      const crumbleAt = BEATS.bianco + 0.3;
+      const recomposeAt = BEATS.bianco + 1.55;
+      dust.forEach(function (el, i) {
+        const r = Math.floor(i / COLS), c = i % COLS;
+        // deterministic per-cell offsets (integer hashes, no randomness)
+        const hx = ((i * 37) % 23) - 11;
+        const hy = (i * 53) % 29;
+        const hr = ((i * 71) % 31) - 15;
+        const delay = (r / ROWS) * 0.35 + ((c * 7) % 5) * 0.02;
+        const dx = hx * 9 + (c - 4.5) * 14;
+        const dy = 90 + hy * 9 + (ROWS - r) * 4;
+        tl.fromTo(el,
+          { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 },
+          { x: dx, y: dy, rotation: hr * 9, scale: 0.35 + (hy % 5) * 0.08, opacity: 0.7, duration: 0.7, ease: "power1.in" },
+          crumbleAt + delay);
+        tl.to(el,
+          { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.95, ease: "sine.inOut" },
+          recomposeAt + (1 - r / ROWS) * 0.3 + ((c * 3) % 4) * 0.02);
+      });
+      // panel itself gives a tiny "sniff" shiver before crumbling
+      tl.fromTo(whiteWrap, { scaleY: 1 }, { scaleY: 1.03, duration: 0.15, ease: "sine.out" }, BEATS.bianco + 0.1);
+      tl.to(whiteWrap, { scaleY: 1, duration: 0.15, ease: "sine.in" }, BEATS.bianco + 0.25);
+
+      // ---------- Scene 4: green swells and lazily pushes the others out ----------
+      const green = document.getElementById("v11-green");
+      const redWrap = document.getElementById("v11-red-wrap");
+      const SWELL = 0.9, PUSH = 2.0;
+      const pushStart = BEATS.verde + SWELL;
+      tl.fromTo(green,
+        { scale: 1, x: 0, y: 0, borderRadius: 0 },
+        { scale: 1.12, borderRadius: 40, duration: SWELL, ease: "sine.inOut" },
+        BEATS.verde);
+      // first nudge from the swell (green right edge moves ~16px)
+      tl.to([whiteWrap, redWrap], { x: 16, duration: SWELL, ease: "sine.inOut" }, BEATS.verde);
+      // full expansion: centre on canvas, cover 1080×1920
+      tl.to(green, { x: 260, y: 100, scaleX: 5.4, scaleY: 3.2, borderRadius: 24, duration: PUSH, ease: "power1.inOut" }, pushStart);
+      // right edge goes 425 → 1242 (+816): the others ride on it, swaying softly
+      tl.to(whiteWrap, { x: 16 + 830, rotation: 7, duration: PUSH, ease: "power1.inOut" }, pushStart);
+      tl.to(redWrap, { x: 16 + 830, rotation: 10, duration: PUSH, ease: "power1.inOut" }, pushStart);
+      // the spikes soften while leaving
+      tl.to(spike, { s: 0.25, duration: PUSH, ease: "sine.inOut", onUpdate: drawRed }, pushStart);
+
+      // title: soft fade-in, word by word
+      const words = document.querySelectorAll("#v11-title .v11-word");
+      const titleAt = BEATS.verde + 0.5;
+      words.forEach(function (w, i) {
+        tl.fromTo(w,
+          { opacity: 0, y: 34 },
+          { opacity: 1, y: 0, duration: 0.9, ease: "power1.out" },
+          titleAt + i * 0.16);
+      });
+      // gentle sway to the end
+      const title = document.getElementById("v11-title");
+      tl.fromTo(title, { rotation: 0 }, { rotation: -1.2, duration: DUR - titleAt, ease: "sine.inOut" }, titleAt);
+
+      // ---------- Scene 5: a lazy crowd settles on the green ----------
+      const INK = "#141414", PAPER = "#EFE6D2", RED = "#CE2B37";
+      const EYES_SHUT = function (d) { return '<path d="' + d + '" fill="none" stroke="' + PAPER + '" stroke-width="5" stroke-linecap="round"/>'; };
+      // Depero deckchair mannequin (same drawing as the teacher in frame 10), local coords, ground at y=0
+      function chairFig(id, x, y, sc, pat, opt) {
+        let h = '<g id="' + id + '"><g transform="translate(' + x + "," + y + ") scale(" + sc + ')">';
+        h += '<ellipse cx="0" cy="4" rx="250" ry="18" fill="' + INK + '" opacity="0.22"/>';
+        h += '<g stroke="' + INK + '" stroke-width="12" stroke-linecap="round"><line x1="-230" y1="-340" x2="-150" y2="0"/><line x1="-90" y1="-65" x2="200" y2="0"/><line x1="180" y1="-105" x2="-50" y2="0"/></g>';
+        h += '<polygon points="-244,-348 -184,-360 -84,-88 -128,-68" fill="url(#' + pat + ')" stroke="' + INK + '" stroke-width="6"/>';
+        h += '<polygon points="-128,-72 230,-130 240,-98 -120,-48" fill="url(#' + pat + ')" stroke="' + INK + '" stroke-width="6"/>';
+        h += '<g id="' + id + '-body">';
+        h += '<rect x="100" y="-142" width="180" height="22" rx="10" fill="' + INK + '"/><rect x="100" y="-116" width="190" height="22" rx="10" fill="' + INK + '"/>';
+        h += '<polygon points="-104,-105 108,-160 114,-78" fill="' + opt.hip + '"/>';
+        h += '<g transform="translate(-158,-220) rotate(-23)"><rect x="-46" y="-118" width="92" height="236" rx="34" fill="' + opt.torso + '" stroke="' + INK + '" stroke-width="6"/></g>';
+        if (opt.smoke) {
+          h += '<polygon points="-178,-312 -170,-288 -78,-262 -84,-284" fill="' + INK + '"/><polygon points="-84,-284 -72,-268 -142,-335 -156,-350" fill="' + INK + '"/>';
+        } else {
+          h += '<polygon points="-185,-305 -150,-315 -128,-462 -150,-468" fill="' + INK + '"/><polygon points="-150,-468 -128,-462 -215,-395 -228,-410" fill="' + INK + '"/>';
+        }
+        h += '<g id="' + id + '-head">';
+        h += '<circle cx="-198" cy="-384" r="48" fill="' + INK + '"/><circle cx="-230" cy="-424" r="24" fill="' + INK + '"/>';
+        if (opt.hat) h += '<ellipse cx="-206" cy="-424" rx="78" ry="14" fill="' + PAPER + '" transform="rotate(-23 -206 -424)"/><rect x="-246" y="-470" width="64" height="44" rx="8" fill="' + PAPER + '" transform="rotate(-23 -214 -448)"/><rect x="-246" y="-436" width="64" height="10" fill="' + RED + '" transform="rotate(-23 -214 -448)"/>';
+        h += opt.half
+          ? '<path d="M-222,-386 a10,7 0 0 0 20,0 z M-190,-392 a10,7 0 0 0 20,0 z" fill="' + PAPER + '"/>'
+          : EYES_SHUT("M-220,-382 q10,8 20,0 M-188,-388 q10,8 20,0");
+        h += "</g>";
+        if (opt.smoke) {
+          h += '<line x1="-150" y1="-350" x2="-94" y2="-371" stroke="' + PAPER + '" stroke-width="7" stroke-linecap="round"/><circle cx="-91" cy="-372" r="6" fill="' + RED + '"/>';
+          for (let k = 0; k < 3; k++) {
+            h += '<g class="v11-smoke" opacity="0"><path d="M-88,-386 c-16,-14 16,-26 0,-40 c-16,-14 16,-26 0,-40" fill="none" stroke="' + PAPER + '" stroke-width="5" stroke-linecap="round"/></g>';
+          }
+        }
+        h += "</g></g></g>";
+        return h;
+      }
+      let c = "";
+      c += '<defs>' +
+        '<pattern id="v11-str-red" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="40" height="40" fill="' + PAPER + '"/><rect width="20" height="40" fill="' + RED + '"/></pattern>' +
+        '<pattern id="v11-str-ink" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="40" height="40" fill="' + PAPER + '"/><rect width="20" height="40" fill="' + INK + '"/></pattern>' +
+        '<pattern id="v11-str-towel" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="' + PAPER + '"/><rect width="18" height="36" fill="' + RED + '"/></pattern>' +
+        "</defs>";
+      // A — hammock between two posts (top-left)
+      c += '<g id="v11-p0">' +
+        '<ellipse cx="300" cy="866" rx="230" ry="14" fill="' + INK + '" opacity="0.22"/>' +
+        '<rect x="96" y="606" width="18" height="260" fill="' + INK + '"/><rect x="486" y="606" width="18" height="260" fill="' + INK + '"/>' +
+        '<circle cx="105" cy="602" r="12" fill="' + INK + '"/><circle cx="495" cy="602" r="12" fill="' + INK + '"/>' +
+        '<g id="v11-hammock">' +
+        '<g stroke="' + INK + '" stroke-width="5"><line x1="108" y1="640" x2="162" y2="722"/><line x1="108" y1="640" x2="166" y2="736"/><line x1="492" y1="640" x2="438" y2="722"/><line x1="492" y1="640" x2="434" y2="736"/></g>' +
+        '<g id="v11-ham-body">' +
+        '<circle cx="186" cy="708" r="34" fill="' + INK + '"/><circle cx="162" cy="684" r="16" fill="' + INK + '"/>' +
+        EYES_SHUT("M172,712 q7,6 14,0 M194,708 q7,6 14,0") +
+        '<g transform="translate(272,756) rotate(10)"><rect x="-80" y="-30" width="160" height="60" rx="26" fill="' + INK + '"/></g>' +
+        '<polygon points="330,764 336,742 444,700 452,722" fill="' + INK + '"/><rect x="440" y="688" width="20" height="34" rx="6" fill="' + INK + '" transform="rotate(-20 450 705)"/>' +
+        '<polygon points="228,738 246,730 300,780 282,790" fill="' + PAPER + '"/>' +
+        "</g>" +
+        '<path d="M160,722 Q300,836 440,722 L436,738 Q300,862 164,738 Z" fill="' + RED + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M190,758 Q300,830 410,758" fill="none" stroke="' + PAPER + '" stroke-width="7"/>' +
+        "</g></g>";
+      // B — deckchair, smoker (top-right)
+      c += chairFig("v11-p1", 800, 900, 0.6, "v11-str-red", { hip: PAPER, torso: INK, smoke: true, half: true });
+      // C — cross-legged sitter with a sun hat (mid-left)
+      c += '<g id="v11-p2"><g id="v11-sit">' +
+        '<ellipse cx="190" cy="1150" rx="120" ry="12" fill="' + INK + '" opacity="0.22"/>' +
+        '<polygon points="84,1136 190,1094 296,1136 190,1150" fill="' + INK + '"/>' +
+        '<rect x="84" y="1126" width="26" height="16" rx="6" fill="' + PAPER + '"/><rect x="270" y="1126" width="26" height="16" rx="6" fill="' + PAPER + '"/>' +
+        '<rect x="146" y="968" width="88" height="150" rx="34" fill="' + RED + '" stroke="' + INK + '" stroke-width="6"/>' +
+        '<polygon points="150,990 168,1000 120,1124 100,1118" fill="' + INK + '"/><polygon points="230,990 212,1000 260,1124 280,1118" fill="' + INK + '"/>' +
+        '<g id="v11-sit-head"><rect x="178" y="944" width="24" height="30" fill="' + INK + '"/><circle cx="190" cy="920" r="42" fill="' + INK + '"/>' +
+        '<path d="M164,922 a10,7 0 0 0 20,0 z M196,922 a10,7 0 0 0 20,0 z" fill="' + PAPER + '"/>' +
+        '<ellipse cx="190" cy="886" rx="78" ry="14" fill="' + PAPER + '"/><rect x="154" y="846" width="72" height="42" rx="10" fill="' + PAPER + '"/><rect x="154" y="874" width="72" height="10" fill="' + INK + '"/></g>' +
+        "</g></g>";
+      // D — two side by side, leaning back on their arms, half-closed eyes (centre)
+      function leaner(id, x, y, torso, cap) {
+        let h = '<g id="' + id + '"><g transform="translate(' + x + "," + y + ')"><g id="' + id + '-b">';
+        h += '<ellipse cx="60" cy="4" rx="170" ry="12" fill="' + INK + '" opacity="0.22"/>';
+        h += '<polygon points="-40,-150 -26,-150 -76,0 -94,0" fill="' + INK + '"/>';
+        h += '<polygon points="0,-30 186,-24 186,0 0,0" fill="' + INK + '"/><rect x="180" y="-50" width="18" height="32" rx="6" fill="' + INK + '"/>';
+        h += '<g transform="translate(-22,-92) rotate(-22)"><rect x="-34" y="-78" width="68" height="156" rx="28" fill="' + torso + '" stroke="' + INK + '" stroke-width="6"/></g>';
+        h += '<circle cx="-56" cy="-206" r="38" fill="' + INK + '"/>';
+        h += '<path d="M-44,-210 a10,7 0 0 0 20,0 z" fill="' + PAPER + '"/>';
+        if (cap) h += '<path d="M-96,-222 Q-56,-262 -16,-222 L18,-218 L-14,-212 Z" fill="' + RED + '"/>';
+        h += "</g></g></g>";
+        return h;
+      }
+      c += '<g id="v11-p3">' + leaner("v11-d1", 540, 1112, PAPER, true) + "</g>";
+      c += '<g id="v11-p4">' + leaner("v11-d2", 420, 1150, INK, false) + "</g>";
+      // E — deckchair (mid-right)
+      c += chairFig("v11-p5", 890, 1156, 0.48, "v11-str-ink", { hip: RED, torso: INK, hat: true });
+      // F — lying on a towel, hands behind the head, one knee up (front-left)
+      c += '<g id="v11-p6">' +
+        '<rect x="70" y="1392" width="430" height="18" fill="url(#v11-str-towel)" stroke="' + INK + '" stroke-width="4"/>' +
+        '<g id="v11-lie">' +
+        '<polygon points="118,1340 150,1300 196,1312 176,1330" fill="' + INK + '"/>' +
+        '<circle cx="132" cy="1356" r="36" fill="' + INK + '"/>' +
+        EYES_SHUT("M140,1346 q7,6 14,0 M146,1366 q7,6 14,0") +
+        '<g id="v11-lie-torso"><rect x="162" y="1338" width="160" height="54" rx="24" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="6"/><rect x="290" y="1338" width="14" height="54" fill="' + RED + '"/></g>' +
+        '<rect x="314" y="1362" width="160" height="26" rx="10" fill="' + INK + '"/><rect x="466" y="1340" width="18" height="34" rx="6" fill="' + INK + '"/>' +
+        '<polygon points="314,1346 334,1338 400,1272 386,1260" fill="' + INK + '"/><polygon points="386,1260 400,1272 452,1384 432,1390" fill="' + INK + '"/>' +
+        "</g></g>";
+      // G — deckchair, front-right
+      c += chairFig("v11-p7", 830, 1410, 0.62, "v11-str-red", { hip: PAPER, torso: RED, half: true });
+      document.getElementById("v11-crowd-svg").innerHTML = c;
+
+      // entries: one by one, soft slide + fade (GREEN motion)
+      const CROWD_AT = BEATS.verde + 1.5;
+      const FROM = [
+        { x: -60, y: 0 }, { x: 60, y: 0 }, { x: -50, y: 20 }, { x: 0, y: 50 },
+        { x: 0, y: 50 }, { x: 60, y: 10 }, { x: -60, y: 20 }, { x: 60, y: 20 },
+      ];
+      const ORDER = [1, 0, 2, 5, 4, 3, 6, 7];
+      const settle = [];
+      ORDER.forEach(function (idx, k) {
+        const at = CROWD_AT + k * 0.2;
+        tl.fromTo("#v11-p" + idx,
+          { opacity: 0, x: FROM[idx].x, y: FROM[idx].y },
+          { opacity: 1, x: 0, y: 0, duration: 1.1, ease: "sine.out" },
+          at);
+        settle[idx] = at + 0.6;
+      });
+      // finite, deterministic oscillation from `start` to DUR
+      function osc(target, a, b, start, period, extra) {
+        const kf = [];
+        let t = start, k = 0;
+        while (t + period <= DUR) {
+          kf.push(Object.assign({ duration: period, ease: "sine.inOut" }, k % 2 ? b : a, extra));
+          t += period;
+          k++;
+        }
+        if (DUR - t > 0.05) kf.push(Object.assign({ duration: DUR - t, ease: "sine.inOut" }, k % 2 ? b : a, extra));
+        tl.to(target, { keyframes: kf }, start);
+      }
+      // hammock swings softly
+      osc("#v11-hammock", { rotation: 2.2 }, { rotation: -2.2 }, settle[0], 1.7, { svgOrigin: "300 640" });
+      // deckchair bodies breathe (local coords: hip ≈ -100,-90)
+      osc("#v11-p1-body", { rotation: -1.2 }, { rotation: 0.4 }, settle[1], 1.5, { svgOrigin: "-100 -90" });
+      osc("#v11-p5-body", { rotation: 1.0 }, { rotation: -0.6 }, settle[5], 1.8, { svgOrigin: "-100 -90" });
+      osc("#v11-p7-body", { rotation: -1.0 }, { rotation: 0.6 }, settle[7], 1.6, { svgOrigin: "-100 -90" });
+      osc("#v11-p5-head", { rotation: 4 }, { rotation: -2 }, settle[5], 2.0, { svgOrigin: "-198 -350" });
+      // sitter sways, head nods off
+      osc("#v11-sit", { rotation: 2.5 }, { rotation: -2.5 }, settle[2], 1.9, { svgOrigin: "190 1140" });
+      osc("#v11-sit-head", { rotation: 6, y: 4 }, { rotation: 1, y: 0 }, settle[2], 1.3, { svgOrigin: "190 960" });
+      // leaners sway in counter-phase
+      osc("#v11-d1-b", { rotation: -2 }, { rotation: 1 }, settle[3], 1.6, { svgOrigin: "-90 0" });
+      osc("#v11-d2-b", { rotation: 1.5 }, { rotation: -1.5 }, settle[4], 1.6, { svgOrigin: "-90 0" });
+      // lying one breathes
+      osc("#v11-lie-torso", { scaleY: 1.12 }, { scaleY: 1 }, settle[6], 1.2, { svgOrigin: "240 1392" });
+      // smoke curls rise and fade, staggered
+      document.querySelectorAll("#v11-p1 .v11-smoke").forEach(function (sm, k) {
+        const P = 1.8;
+        for (let t = settle[1] + k * (P / 3); t + 0.1 < DUR; t += P) {
+          const d = Math.min(P, DUR - t);
+          tl.fromTo(sm,
+            { opacity: 0, y: 0, x: 0, scale: 0.6, svgOrigin: "-88 -386" },
+            { keyframes: [
+              { opacity: 0.85, y: -30, x: 6, scale: 0.85, duration: d * 0.4, ease: "sine.out" },
+              { opacity: 0, y: -80, x: 18, scale: 1.15, duration: d * 0.6, ease: "sine.in" },
+            ] },
+            t);
+        }
+      });
+
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["11-bandiera"] = tl;
+    })();
+  </script>
+</template>
